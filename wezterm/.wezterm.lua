@@ -2,8 +2,15 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
 -- Font
-config.font = wezterm.font("BerkeleyMono Nerd Font")
+config.font = wezterm.font_with_fallback({
+	"OpenMono Nerd",
+	"BerkeleyMono Nerd Font",
+})
 config.font_size = 14
+-- Disable ligatures
+config.harfbuzz_features = { "calt=0", "clig=0", "liga=0" }
+-- Bold text also uses the bright ANSI colors
+config.bold_brightens_ansi_colors = "BrightAndBold"
 
 -- Rendering
 config.max_fps = 75
