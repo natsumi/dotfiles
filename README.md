@@ -211,7 +211,7 @@ mise bootstrap --update
 
 This adds Docker's apt repository (key committed in `linux/etc/apt/keyrings/`),
 installs Docker Engine with the compose and buildx plugins and writes
-`/etc/docker/daemon.json` (rotated `json-file` logs, `live-restore`,
+`/etc/docker/daemon.json` (rotated `json-file` logs, `live-restore` off,
 `no-new-privileges`, no userland proxy) before the daemon first starts. Images
 live in Docker's default containerd image store, which keeps compressed layers
 next to the unpacked ones, so budget up to about twice the image size on disk. `--update` is needed because mise
@@ -220,10 +220,19 @@ does not refresh apt metadata on its own after writing the repository file.
 **Updates.** Docker Engine updates install unattended like Ubuntu's, but only
 within one major version: `/etc/apt/preferences.d/docker` pins `5:29.*`, since
 a new major can drop old API versions and break clients such as reverse
-proxies and management agents. `live-restore` keeps containers running while
-the daemon restarts. To move to the next major, edit the pin in
+proxies and management agents. To move to the next major, edit the pin in
 `linux/etc/apt/preferences.d/docker`, re-run `mise bootstrap`, then
 `sudo apt-get install docker-ce docker-ce-cli`.
+
+**A Docker update restarts every container.** The update restarts dockerd,
+and so does a change to `daemon.json`. `live-restore` is off, so that stops
+every container, and their restart policies start them again on the new
+daemon: a few seconds of downtime. With `live-restore` on, the containers kept
+running through the restart, and that broke them (#83). A container that
+bind-mounts `/var/run/docker.sock` kept the old socket ("Cannot connect to the
+Docker daemon"), and published ports stopped answering until the container
+restarted. Give every container a restart policy (`unless-stopped`), or it
+stays down after an update.
 
 **No `docker` group.** Membership is root without a sudo password, so the
 bootstrap does not add anyone; use `sudo docker`. On a workstation where that

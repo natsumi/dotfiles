@@ -59,7 +59,8 @@ phase = "pre-packages"
 notify = ["docker"]
 
 # A change to daemon.json needs a real restart; `reload` only re-reads a few
-# keys. live-restore keeps containers running across it.
+# keys. live-restore is off, so the restart stops every container and their
+# restart policies start them again on the new daemon (dotfiles#83).
 [bootstrap.services.docker]
 state = "running"
 enabled = true

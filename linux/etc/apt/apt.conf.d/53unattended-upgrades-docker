@@ -5,8 +5,8 @@
 // lists add up across files, so this extends 52unattended-upgrades-local.
 //
 // /etc/apt/preferences.d/docker keeps those updates within one major version;
-// moving to the next major is a deliberate edit there. live-restore in
-// daemon.json keeps containers running while dockerd restarts.
+// moving to the next major is a deliberate edit there. An update restarts
+// dockerd, and with live-restore off in daemon.json, every container with it.
 Unattended-Upgrade::Allowed-Origins {
     "Docker:${distro_codename}";
 };
