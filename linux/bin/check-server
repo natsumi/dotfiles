@@ -72,7 +72,7 @@ if command -v docker > /dev/null; then
         else
             sudo docker info --format "{{.DriverStatus}}" | grep -q io.containerd.snapshotter
         fi'
-    check "live-restore on" bash -c 'sudo docker info --format "{{.LiveRestoreEnabled}}" | grep -qx true'
+    check "live-restore off" bash -c 'sudo docker info --format "{{.LiveRestoreEnabled}}" | grep -qx false'
     check "$USER not in docker group" bash -c '! id -nG | grep -qw docker'
     check "Docker origin allowed for unattended upgrades" grep -q '"Docker:${distro_codename}";' <<< "$apt"
     check "docker-ce candidate inside the pinned major" bash -c '
