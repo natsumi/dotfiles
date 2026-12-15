@@ -231,8 +231,9 @@ daemon: a few seconds of downtime. With `live-restore` on, the containers kept
 running through the restart, and that broke them (#83). A container that
 bind-mounts `/var/run/docker.sock` kept the old socket ("Cannot connect to the
 Docker daemon"), and published ports stopped answering until the container
-restarted. Give every container a restart policy (`unless-stopped`), or it
-stays down after an update.
+restarted. Give every container `restart: always`. Docker counts a container
+that dockerd stopped as stopped, so `unless-stopped` leaves it down after an
+update (#83: all five on one server stayed down).
 
 **No `docker` group.** Membership is root without a sudo password, so the
 bootstrap does not add anyone; use `sudo docker`. On a workstation where that
