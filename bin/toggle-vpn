@@ -4,18 +4,15 @@ set -euo pipefail
 
 GP_AGENT_PLIST="/Library/LaunchAgents/com.paloaltonetworks.gp.pangpa.plist"
 GP_DAEMON_PLIST="/Library/LaunchAgents/com.paloaltonetworks.gp.pangps.plist"
+GP_STORE_KEY="State:/Network/Service/gpd.pan/IPv4"
 
 log() { echo "[vpn-toggle] $*"; }
 
 is_vpn_connected() {
-    # Check if any utun interface is UP with an IPv4 address (same approach as Hammerspoon config)
-    for iface in $(ifconfig 2>/dev/null | grep -o '^utun[0-9]*'); do
-        info=$(ifconfig "$iface" 2>/dev/null)
-        if echo "$info" | grep -q '<UP,' && echo "$info" | grep -q 'inet '; then
-            return 0
-        fi
-    done
-    return 1
+    # GlobalProtect sets this key in the system network store when it connects
+    # and removes it when it disconnects (same check as the Hammerspoon config).
+    # Other VPNs (Tailscale) also use utun interfaces, so do not check those.
+    scutil <<< "list $GP_STORE_KEY" | grep -q 'subKey'
 }
 
 is_hammerspoon_running() {
