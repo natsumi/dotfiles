@@ -2,6 +2,10 @@
 export VISUAL=nvim
 export EDITOR=$VISUAL
 
+# Keep PATH free of duplicates. Every shell reads this file, so nested shells
+# would otherwise repeat the entries added below.
+typeset -U path PATH
+
 # Non-interactive SSH commands (e.g. mosh starting mosh-server) and non-login
 # shells only read .zshenv, so put the brew prefix and ~/.local/bin (mise on
 # Linux) on PATH here too. Login shells re-add them in .zprofile after
@@ -29,8 +33,9 @@ export ERL_AFLAGS="-kernel shell_history enabled shell_history_file_bytes 202400
 export RIPGREP_CONFIG_PATH=~/.ripgreprc
 
 # FZF Settings
-# set default file search to be ripgrep
-export FZF_DEFAULT_COMMAND='rg --files --hidden'
+# set default file search to be ripgrep. Hidden files are listed; .git/ is
+# excluded by ~/.ripgreprc and node_modules/ here (rg itself can still search it).
+export FZF_DEFAULT_COMMAND="rg --files --hidden --glob '!node_modules/'"
 # To apply the command to CTRL-T as well
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 

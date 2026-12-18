@@ -27,6 +27,12 @@ fi
 # Paths
 #
 
+# Apple Silicon support
+# mise pours brew bottles into /opt/homebrew without Homebrew itself, so
+# just put that prefix on PATH when it exists. Keep this above the mise lines
+# so mise-managed tools win over brew copies of the same tool.
+[[ -d /opt/homebrew/bin ]] && export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+
 # mise itself (installed by https://mise.run) and other user binaries.
 [[ -d ~/.local/bin ]] && export PATH="$HOME/.local/bin:$PATH"
 
@@ -74,8 +80,3 @@ if [[ ! -d "$TMPDIR" ]]; then
 fi
 
 TMPPREFIX="${TMPDIR%/}/zsh"
-
-# Apple Silicon support
-# mise pours brew bottles into /opt/homebrew without Homebrew itself, so
-# just put that prefix on PATH when it exists.
-[[ -d /opt/homebrew/bin ]] && export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"

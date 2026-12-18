@@ -48,6 +48,13 @@ zstyle ':prezto:module:editor' key-bindings 'vi'
 # zstyle ':prezto:module:editor' dot-expansion 'yes'
 
 #
+# History
+#
+
+# Lines kept in memory and in ~/.zhistory (savehist follows histsize).
+zstyle ':prezto:module:history' histsize 100000
+
+#
 # Git
 #
 
