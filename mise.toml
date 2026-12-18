@@ -124,6 +124,11 @@ source = "aerospace/.aerospace.toml"
 mode = "symlink"
 variants = [{ os = "macos" }]
 
+[dotfiles."~/.hammerspoon/init.lua"]
+source = "hammerspoon/.hammerspoon/init.lua"
+mode = "symlink"
+variants = [{ os = "macos" }]
+
 [dotfiles."~/.yabairc"]
 source = "yabai/.yabairc"
 mode = "symlink"
