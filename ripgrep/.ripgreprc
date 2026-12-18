@@ -1,5 +1,7 @@
 --smart-case
 --hidden
+# --hidden also searches .git/ itself; never wanted
+--glob=!.git/
 
 # match ag color style
 --colors=match:bg:yellow

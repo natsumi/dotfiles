@@ -26,16 +26,12 @@ fi
 # enable truecolor support
 export COLORTERM=truecolor
 
-# makes color constants available
-autoload -U colors
-colors
-
 # enable colored output from ls, etc
 export CLICOLOR=1
 export GREP_COLORS="mt=00;38;5;61"
 
-# History is configured by prezto's history module (~/.zhistory, 10000 lines,
-# shared between shells, duplicates ignored).
+# History is configured by prezto's history module (~/.zhistory, shared between
+# shells, duplicates ignored). The size is set in ~/.zpreztorc.
 
 # Beep on errors and notify on background task completion
 setopt beep nomatch notify
@@ -43,9 +39,6 @@ setopt beep nomatch notify
 ###################
 # TERMINAL SETTINGS
 ###################
-
-# Disable flow control
-setopt NO_FLOW_CONTROL
 
 # awesome cd movements from zshkit
 # setopt autocd autopushd pushdminus pushdsilent pushdtohome cdablevars
@@ -70,9 +63,6 @@ unalias scp rsync sftp 2>/dev/null
 # aliases
 [[ -f ~/.aliases ]] && source ~/.aliases
 
-# Local config
-[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
-
 # Load fzf commands
 [[ -f ~/.fzf_commands.zsh ]] && source ~/.fzf_commands.zsh
 
@@ -85,3 +75,6 @@ command -v fzf > /dev/null && eval "$(fzf --zsh)"
 
 # SCMPuff
 command -v scmpuff > /dev/null && eval "$(scmpuff init -s)"
+
+# Local config. Keep this last so it can override anything above.
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
