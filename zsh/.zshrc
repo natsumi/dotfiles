@@ -15,7 +15,13 @@ command -v mise > /dev/null && eval "$(mise activate zsh)"
 
 # Source Prezto
 if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
+  # Prezto's environment module runs `stty -ixon` on the terminal. Tern starts
+  # its agents in a background process group, so in their non-interactive
+  # shells (such as Claude Code's shell snapshot) that stty stops the whole
+  # agent with SIGTTOU. Skip terminal setup while Prezto loads there.
+  [[ -o interactive ]] || function stty { : }
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
+  [[ -o interactive ]] || unfunction stty
 fi
 
 ################
