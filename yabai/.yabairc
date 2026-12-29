@@ -24,8 +24,6 @@ yabai -m config \
 # New window spawns to the right if vertical split, or bottom if horizontal split
 yabai -m config window_placement second_child
 
-# floating windows are always on top (default: off)
-yabai -m config window_topmost off
 # window opacity (default: off)
 # example: render all unfocused windows with 90% opacity
 yabai -m config window_opacity off
@@ -35,26 +33,6 @@ yabai -m config normal_window_opacity 0.90
 # modify window shadows (default: on, options: on, off, float)
 # example: show shadows only for floating windows
 yabai -m config window_shadow on
-
-# window border (default: off)
-# - width has unit 1pt
-# - colors for borders are in the format AARRGGBB (alpha, red, green, blue)
-#    as a hexadecimal value
-# - active means focused window, normal means unfocused window,
-#    insert means selected window
-# window radius (default: -1)
-# - radius has unit 1pt
-# - value of `-1` tells Yabai to calculate a radius automatically
-# - other valid values are `0 .. 20` inclusive, use `0`
-# for square-borders and anything above (up to 20) for rounded.
-yabai -m config window_border off
-yabai -m config window_border_placement inset
-yabai -m config window_border_width 4
-yabai -m config window_border_radius -1.0
-yabai -m config active_window_border_topmost off
-yabai -m config active_window_border_color 0xff775759
-yabai -m config normal_window_border_color 0xff505050
-yabai -m config insert_window_border_color 0xffd75f5f
 
 # New window insertion config
 yabai -m config auto_balance off
@@ -73,20 +51,6 @@ yabai -m config mouse_action2 resize
 yabai -m config mouse_follows_focus off
 # set mouse follows focus mode (default: off)
 yabai -m config focus_follows_mouse off
-
-###############################
-# STATUS BAR SETTINGS
-# Need to auto hide native OSX menu bar to see this
-###############################
-yabai -m config status_bar off
-yabai -m config status_bar_text_font "Helvetica Neue:Bold:12.0"
-yabai -m config status_bar_icon_font "FontAwesome:Regular:12.0"
-yabai -m config status_bar_background_color 0xff202020
-yabai -m config status_bar_foreground_color 0xffa8a8a8
-yabai -m config status_bar_space_icon_strip I II III IV V VI VII VIII IX X
-yabai -m config status_bar_power_icon_strip  
-yabai -m config status_bar_space_icon 
-yabai -m config status_bar_clock_icon 
 
 ###############################
 # Space Configurations
@@ -135,7 +99,7 @@ yabai -m rule --add title="^Picture-in-Picture$" manage=off
 
 # Float any non-resizable window
 # https://github.com/koekeishiya/yabai/issues/322#issuecomment-557847511
-yabai -m signal --add event=window_created action='yabai -m query --windows --window $YABAI_WINDOW_ID | jq -er ".resizable == 0 and .floating == 0" && yabai -m window $YABAI_WINDOW_ID --toggle float'
+yabai -m signal --add event=window_created action='yabai -m query --windows --window $YABAI_WINDOW_ID | jq -er "(.\"can-resize\" or .\"is-floating\") | not" && yabai -m window $YABAI_WINDOW_ID --toggle float'
 
 # Fix Ghostty tabs
 yabai -m signal --add app='^Ghostty$' event=window_created action='yabai -m space --layout bsp'
